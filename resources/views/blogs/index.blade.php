@@ -12,9 +12,20 @@
 
 <body class="bg-light">
     <div class="container mt-5">
+
+        {{-- Header with Title, Create Blog, and Logout --}}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1 class="fw-bold text-primary">Blog List</h1>
-            <a href="{{ route('blogs.create') }}" class="btn btn-success">+ Create Blog</a>
+
+            <div class="d-flex gap-2">
+                <a href="{{ route('blogs.create') }}" class="btn btn-success">+ Create Blog</a>
+
+                {{-- ✅ Logout Form --}}
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-danger">Logout</button>
+                </form>
+            </div>
         </div>
 
         @if (session('success'))
